@@ -1,0 +1,219 @@
+数学建模2027 · Python 建模环境（本机安装与使用说明）
+====================================================
+安装及验证日期：2026-12-26
+资料与安装包来源：F:\MathModeling2027 与 F:\Python安装包
+
+一、这套环境现在在哪里
+---------------------
+1. Python 3.13.9（64 位）本体已实际安装到桌面本文件夹内：
+   C:\Users\shengziwen\Desktop\数学建模2027\Python313\python.exe
+   同时带有 IDLE、tkinter、pip。桌面文件夹之外的旧用户目录安装已卸载清理，
+   当前用户 PATH 现指向桌面的这个 Python313。
+   这是 F 盘随附、经哈希与数字签名核验的 Python 安装包。
+
+2. 建模库、JupyterLab 和 Jupyter 内核全部实际安装在本文件夹的 Python313 内：
+   Python313\Lib\site-packages                全部代码库
+   Python313\share\jupyter\kernels\mathmodeling313\kernel.json   Jupyter 内核
+   Python313\Scripts                          命令入口
+   本文件夹同时是放在桌面上的数学建模资料与代码工作副本。
+   原始 F 盘资料没有被修改。
+
+3. VS Code 1.151.1（64 位）代码编辑器也已实际安装在桌面本文件夹内：
+   C:\Users\shengziwen\Desktop\数学建模2027\VSCode\Code.exe
+   这是经 Microsoft 官方 SHA-256 与数字签名核验的便携版，全部用户数据和扩展
+   都放在 VSCode\data 内，不写入 AppData。详见本说明第四节。
+
+4. Git、GitHub CLI 和 GitHub Desktop 也已实际安装在桌面本文件夹内：
+   Git 2.56.1.2          Git\cmd\git.exe
+   GitHub CLI 2.108.0    GitHubCLI\bin\gh.exe
+   GitHub Desktop 4.0.1  GitHubDesktop\app-4.0.1\GitHubDesktop.exe
+   GitHub Desktop 是图形界面客户端，使用说明见本说明第五节。
+
+5. 桌面根目录共有七个本项目的快捷方式：
+   - Python 3.13.9（直接打开 Python 自带的 IDLE）
+   - 数学建模2027 - VS Code（打开代码编辑器和本项目）
+   - GitHub Desktop（打开图形化 GitHub 客户端）
+   - 数学建模2027 - JupyterLab
+   - 数学建模2027 - IDLE
+   - 数学建模2027 - 命令行
+   - 数学建模2027 - 一键自检与示例
+   快捷方式是对桌面内实际程序的入口，Python、库、编辑器和 Git 工具本体均不在
+   AppData 的程序安装目录中。GitHub Desktop 的账号会话和缓存按应用默认保存在
+   %APPDATA%\GitHub Desktop（属于用户数据，不是程序安装文件）。
+
+二、建议这样开始
+----------------
+第一次使用：打开桌面的“数学建模2027”文件夹，双击“一键自检与示例.bat”。
+它会依次运行资料原有的三个脚本，并把图表/统计结果写入本文件夹。
+全部结束时窗口会显示 All three scripts finished successfully。
+
+写 Notebook：双击桌面“数学建模2027 - JupyterLab”快捷方式。
+  浏览器会打开 JupyterLab，根目录是本文件夹。
+  打开 notebooks\demo.ipynb，内核应显示为“Python 3.13.9 (数学建模)”。
+  内核内部名称为 mathmodeling313；该 Notebook 已在本机重新执行并保存结果。
+  保持启动时的黑色命令行窗口开启；用完在该窗口按两次 Ctrl+C 停止服务。
+
+写简单的 .py：双击“数学建模2027 - IDLE”快捷方式，或使用命令行。
+
+用 VS Code 写代码：双击桌面“数学建模2027 - VS Code”快捷方式（也可运行本文件夹
+的“启动VS Code.bat”）。它会启动桌面的 VSCode\Code.exe，使用中文界面并打开本项目。
+  - 已装 Python、Pylance、Jupyter、Python Environments、Debugpy 和中文语言包。
+  - VS Code 的默认解释器已配置为桌面的 Python313\python.exe，集成终端 PATH
+    也把桌面的 Python313 和 Scripts 放在最前面。
+  - 首次打开时若询问“是否信任此文件夹的作者”，请选择信任以启用全部工作区功能。
+  - 打开 code\hello_mathmodeling.py 可按 F5 或右上角运行；打开 notebooks\demo.ipynb
+    可选择内核“Python 3.13.9 (数学建模)”。
+  - 桌面的 Git 已加入 PATH，VS Code 的 git.path 也指向桌面的 Git\cmd\git.exe。
+    因此内置 Git 源代码管理可使用；VS Code 内置的 GitHub 账号登录与 GitHub Desktop
+    的登录彼此独立，本次未在 VS Code 内另行输入账号授权。
+
+在命令行练习：双击“数学建模2027 - 命令行”快捷方式，它已切换到本文件夹并把
+桌面 Python313 放在 PATH 最前面。新开的普通命令行也已把 python、pip 指向这里。
+  python --version
+  python code\hello_mathmodeling.py
+  python code\linear_regression_basic.py
+  python code\linear_regression_paper.py
+  python -m jupyterlab
+  python -m pip list
+  再次启动 JupyterLab 时请用 python -m jupyterlab（见下方安全策略说明）。
+
+安装新库时建议：
+  python -m pip install --index-url https://pypi.tuna.tsinghua.edu.cn/simple 库名
+
+三、版本说明（重要）
+--------------------
+本机 Windows 的“智能应用控制”处于启用状态。实际测试发现，原清单中的
+scikit-learn 1.10.0、statsmodels 0.15.0 的部分原生 DLL 被该安全策略阻止，
+无法完成导入。statsmodels 0.14.5 的原生模块虽可加载，却不能直接用于 pandas 3.1.2。
+因此没有把“pip 显示安装成功”误当成可用，而是改用经真实运算验证的兼容组合：
+
+库                  F 盘原清单       本机实际安装
+------------------  ---------------  -------------
+numpy               2.5.5            2.5.5（一致）
+pandas              3.1.2            2.3.3（兼容调整）
+matplotlib          3.11.2           3.11.2（一致）
+scipy               1.18.1           1.18.1（一致）
+scikit-learn        1.10.0           1.9.1（兼容调整）
+sympy               1.14.0           1.14.0（一致）
+statsmodels         0.15.0           0.14.5（兼容调整）
+seaborn             0.13.2           0.13.2（一致）
+networkx            3.7              3.7（一致）
+openpyxl            3.1.5            3.1.5（一致）
+xlrd                2.0.2            2.0.2（一致）
+jupyterlab          4.7.0            4.7.0（一致）
+ipykernel           7.4.0            7.4.0（一致）
+ipywidgets          8.1.9            8.1.9（一致）
+pulp                3.3.2            3.3.2（一致）
+
+清单 15 个直接库全部可用，其中 12 个版本与 F 盘完全一致，3 个为兼容版本。
+原 requirements-mathmodeling.txt 保留作对照；requirements-installed.txt 是本机实装清单。
+
+旧 README 还提到备用环境额外装有 cvxpy 1.9.4 和 PyQt5 5.15.11；这两项不属于
+上面的 15 项清单，但也已补装并验证。cvxpy 的依赖 highspy 1.16.0、scs 3.3.2
+也选了本机策略允许且可正常导入的构建。
+
+请不要为了强装原版本而关闭 Windows 安全功能。以后需要新库时，若出现
+“应用程序控制策略已阻止此文件”，应换用该电脑允许的兼容版本。
+
+四、VS Code 代码编辑器的实装内容
+--------------------------------
+1. 版本：VS Code 1.151.1（官方稳定版 win32-x64 便携归档）。
+   归档 SHA-256 与 Microsoft 官方更新接口给出的值一致，解压后的 Code.exe
+   数字签名为 Valid，签名者 Microsoft Corporation。
+2. 实际安装位置：桌面\数学建模2027\VSCode；可执行文件 VSCode\Code.exe。
+   便携数据位置 VSCode\data\extensions 与 VSCode\data\user-data。
+   实测未生成 %APPDATA%\Code、%USERPROFILE%\.vscode\extensions 或系统级安装。
+3. 直接安装的四个扩展：
+   ms-python.python                  2026.14.0
+   ms-python.vscode-pylance          2026.4.1
+   ms-toolsai.jupyter                2025.9.1
+   MS-CEINTL.vscode-language-pack-zh-hans  1.148.2026121910
+   同时自动装入它们依赖的 6 个扩展（Debugpy、Python Environments、Jupyter
+   Keymap、Renderers、Cell Tags、Slideshow），共 10 个扩展，全部在桌面 data 目录。
+4. 配置：全局及本项目 .vscode\settings.json 都将解释器指向桌面的 Python313；
+   工作区排除了 Python313、VSCode 与其缓存，避免索引运行库内部上万个文件。
+5. 实际启动验证：窗口标题“数学建模2027 - Visual Studio Code”，响应正常；
+   日志确认活动解释器为桌面的 Python313\python.exe，Pylance 2026.4.1 已启动并仅为
+   项目索引约 290 个文件；打开 demo.ipynb 后 ms-toolsai.jupyter 2025.9.1 及
+   Jupyter 渲染、调试等扩展均已激活。测试窗口已关闭，无 VS Code 进程残留。
+
+五、Git / GitHub 工具的实装与连接状态
+-------------------------------------
+1. Git for Windows 2.56.1.2（官方 PortableGit 64 位）在桌面 Git 目录内，
+   可执行文件 git.exe 数字签名有效，实测 git --version 正常。Git 已加入用户 PATH。
+2. GitHub CLI 2.108.0 在桌面 GitHubCLI 目录内；官方 ZIP 的 SHA-256
+   fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7 与官方
+   checksums.txt 一致，gh.exe 签名者为 GitHub, Inc.；gh --version 正常运行。
+   GH_CONFIG_DIR 已设为桌面 GitHubCLI\config。gh 命令行本身尚未完成 OAuth 登录。
+3. GitHub Desktop 4.0.1（Windows x64）实际安装在桌面 GitHubDesktop\app-4.0.1。
+   官方完整应用包 SHA-256
+   358b7fd6fbb3733996b0bddf96e54b42e4bacc9d21d9de31dd8afa1851d660b3
+   与官方校验清单一致；GitHubDesktop.exe 版本 4.0.1，签名 Valid，签发者 GitHub, Inc.。
+   注意：官方发行页的 GitHub.Desktop-x64.zip 实为 macOS 应用包，未采用；本机使用
+   官方 Windows x64 完整 NuGet 应用包，仅提取其中的 lib/net45 应用文件到桌面。
+4. GitHub Desktop 已实际启动并显示窗口“GitHub Desktop”。用户已在 GitHub 官方
+   OAuth 页面完成授权；客户端日志确认：signed in as szw2008 (szw2008)。
+   首次登录时 GitHub Desktop 自动加入了官方教程仓库 desktop-tutorial，位于
+   C:\Users\shengziwen\Documents\GitHub\desktop-tutorial；这是教程仓库，不是
+   本数学建模项目，也没有把数学建模资料上传到 GitHub。
+5. 数学建模项目目前只准备了 .gitignore（排除 Python313、VSCode、Git、GitHubCLI、
+   GitHubDesktop 五套运行库和缓存）。尚未把本项目初始化为 Git 仓库或关联远程仓库。
+   可在已登录的 GitHub Desktop 中通过 File → Add Local Repository 添加桌面的
+   “数学建模2027”文件夹，并按需创建仓库、提交和发布；发布前请确认公开/私有范围。
+   本次未创建任何远程仓库，未上传本项目代码或资料。
+6. 便携提取版不包含系统级 Squirrel 安装的更新服务；首次启动日志提示自动更新
+   组件缺失，不影响已实测的登录、克隆教程仓库、提交和推送等核心功能。升级时
+   建议从官方 GitHub Releases 获取新版本并重新部署。
+
+六、核验资料时发现的问题及处理
+------------------------------
+1. F 盘的 python-3.13.9-amd64.exe 的 SHA-256 与说明一致，且 Authenticode
+   数字签名有效，签发者为 Python Software Foundation。安装退出码为 0。
+2. 原 README、安装进度.md、备赛手册中的“Python 3.15 + VS Code 已就绪”
+   是原队友电脑 lianxiang 的状态。那些 C:\Users\lianxiang\... 路径在本机不存在，
+   原启动脚本和 .vscode 配置不能照搬。F 盘实际只附带了 Python 3.13.9 安装包，
+   没有附带 VS Code；本次交付的是可用的 Python + JupyterLab/IDLE 环境。
+3. 原文件 code\linear_regression_basic.py 有一个全角右括号语法错误：
+       print("\n=== 一元线性回归结果 ==="）
+   本文件夹的副本已改为英文半角右括号，原 F 盘文件未动。请用本文件夹的副本运行。
+4. 原资料里的 demo.png、回归结果图等是旧电脑产物；本机已重新生成一套结果。
+
+七、文件夹里有什么
+------------------
+code\hello_mathmodeling.py             原资料环境自检（线性规划 + 回归 + 绘图）
+code\linear_regression_basic.py        原资料一元回归脚本（仅修复括号）
+code\linear_regression_paper.py        原资料 OLS 显著性检验、区间预测与残差图
+data\spring_force_elongation.csv       10 组弹簧伸长量—拉力教学数据
+notebooks\demo.ipynb                   已适配本机并执行成功的 Notebook
+Python313\                             Python 解释器、标准库、全部建模库、IDLE、Jupyter
+VSCode\                                VS Code 1.151.1 便携版、用户数据及 10 个扩展
+.vscode\settings.json                  已指向桌面 Python313 的编辑器项目配置
+启动VS Code.bat                        启动桌面的 VS Code 并打开本项目
+Git\                                    Git for Windows 2.56.1.2 便携运行时
+GitHubCLI\                              GitHub CLI 2.108.0 与桌面内 gh 配置目录
+GitHubDesktop\                          GitHub Desktop 4.0.1 完整应用
+.gitignore                              防止把桌面运行库误纳入 Git 的规则
+启动GitHub Desktop.bat                 启动桌面 GitHub Desktop 的备用批处理
+2027年全国大学生数学建模竞赛备赛手册.docx / .pdf
+2027数学建模学习资料与购书清单.docx / .pdf
+一元线性回归_答辩论文示例.docx / .pdf
+requirements-mathmodeling.txt          F 盘原清单（留档）
+requirements-installed.txt              实际安装的直接库版本
+*.bat                                   已改写为本机路径的启动与自检脚本
+
+八、已通过的检查
+----------------
+- Python 3.13.9 64 位可运行，tkinter 8.6，pip check 报告无依赖冲突。
+- 17 个组件真实运算检查全部通过：科学计算、数据读写、中文绘图、
+  线性回归与机器学习、OLS、符号计算、图论、CBC 线性规划、cvxpy 求解、
+  PyQt5 导入、Jupyter 组件导入。
+- 资料中的三个 Python 示例在本机全部运行成功，输出见本文件夹。
+- JupyterLab 服务及 Notebook 执行验证结果见本文件夹的“环境验证报告.txt”。
+- VS Code 已实际启动，Python/Pylance/Jupyter 扩展激活成功；详见验证报告。
+- GitHub Desktop 已实际启动并完成用户登录（szw2008）；核心 Git/GitHub 工具可用，
+  数学建模项目本身的仓库初始化与远端关联仍待完成。
+
+九、说明
+--------
+论文示例和回归数据是资料自带的教学模拟数据，不是真实实验数据。
+遇到报错请先看窗口最后几行；如果是在原 F 盘目录直接运行，请改用桌面副本。

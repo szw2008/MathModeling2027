@@ -1,0 +1,29 @@
+# Direct libraries actually installed and verified on this computer (2026-12-26)
+# Python 3.13.9 (Windows x64)
+#
+# Core scientific / modeling stack (original pins except the three noted in README)
+numpy==2.5.5
+pandas==2.3.3
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.9.1
+sympy==1.14.0
+statsmodels==0.14.5
+seaborn==0.13.2
+networkx==3.7
+openpyxl==3.1.5
+xlrd==2.0.2
+
+# Notebook environment
+jupyterlab==4.7.0
+ipykernel==7.4.0
+ipywidgets==8.1.9
+
+# Optimization
+pulp==3.3.2
+
+# Optional extras mentioned in the old README; installed and smoke-tested too
+cvxpy==1.9.4
+PyQt5==5.15.11
+highspy==1.16.0
+scs==3.3.2

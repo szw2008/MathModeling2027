@@ -1,0 +1,19 @@
+# Desktop-installed software and portable runtimes: never part of the Git repository
+/Python313/
+/VSCode/
+/Git/
+/GitHubCLI/
+/GitHubDesktop/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Machine-specific editor state
+.vscode/
+
+# Temporary Office/OS files
+~$*
+Thumbs.db
+desktop.ini

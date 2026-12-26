@@ -1,0 +1,170 @@
+数学建模2027 · 桌面实装环境验证报告
+====================================
+验证日期：2026-12-26（北京时间）
+目标电脑：laptop-hful4t8p（当前用户 shengziwen）
+
+一、实际安装位置（全部在桌面）
+------------------------------
+Python 解释器：
+C:\Users\shengziwen\Desktop\数学建模2027\Python313\python.exe
+
+标准库、全部代码库：
+C:\Users\shengziwen\Desktop\数学建模2027\Python313\Lib\site-packages
+
+IDLE、JupyterLab、Jupyter 内核及脚本：
+C:\Users\shengziwen\Desktop\数学建模2027\Python313
+
+VS Code 代码编辑器本体、内置组件、用户数据及全部扩展：
+C:\Users\shengziwen\Desktop\数学建模2027\VSCode
+
+桌面的“数学建模2027”文件夹同时保存资料、代码、Notebook 和五个启动批处理；
+桌面根目录共有六个指向实际程序的快捷方式：Python 3.13.9（IDLE）、
+数学建模2027 - VS Code、JupyterLab、IDLE、命令行、一键自检与示例。
+
+二、从旧位置移装并清理
+--------------------
+上一轮装在 C:\Users\shengziwen\AppData\Local\Programs\Python\Python313 的环境
+已先注销旧内核并静默卸载（卸载退出码 0），其 pip 残留文件及旧 Launcher 已清理。
+C:\Users\shengziwen\AppData\Local\Programs\Python 现已不存在。
+
+使用 F 盘经核验的 Python 3.13.9 官方安装包重新安装，指定 TargetDir 为桌面
+数学建模2027\Python313，安装退出码 0。新安装的 py 启动器未放到 AppData；
+用户 PATH 只保留指向桌面 Python313 及其 Scripts 的两项，注册表 InstallPath
+也指向桌面的 python.exe。旧用户目录不再保留另一份解释器或库。
+
+安装源核验结果保持不变：
+SHA-256 200DDFF856BBFF949D2CC1BE42E8807C07538ABD6B6966D5113A094CF628C5C5，
+与 F 盘说明一致；Authenticode 签名 Valid，签发者 Python Software Foundation。
+最终运行 Python 3.13.9 64 位、tkinter 8.6、pip 25.2。
+
+三、直接库版本与实际验证
+----------------------
+直接库                F 盘清单/说明     实装版本       结果
+numpy                2.5.5             2.5.5          通过
+pandas               3.1.2             2.3.3          通过（兼容调整）
+matplotlib           3.11.2            3.11.2         通过
+scipy                1.18.1            1.18.1         通过
+scikit-learn         1.10.0            1.9.1          通过（兼容调整）
+sympy                1.14.0            1.14.0         通过
+statsmodels          0.15.0            0.14.5         通过（兼容调整）
+seaborn              0.13.2            0.13.2         通过
+networkx             3.7               3.7            通过
+openpyxl             3.1.5             3.1.5          通过
+xlrd                 2.0.2             2.0.2          通过
+jupyterlab           4.7.0             4.7.0          通过
+ipykernel            7.4.0             7.4.0          通过
+ipywidgets           8.1.9             8.1.9          通过
+pulp                 3.3.2             3.3.2          通过
+----------------------------------------------------------------
+cvxpy                旧 README 可选    1.9.4          通过
+PyQt5                旧 README 可选    5.15.11        通过
+highspy              cvxpy 依赖        1.16.0         通过
+scs                  cvxpy 依赖        3.3.2          通过
+
+四、移装后的真实运行结果
+----------------------
+1. 位置检查：sys.executable、sys.prefix、site-packages 以及 matplotlib、
+   jupyterlab、sklearn、statsmodels 的 __file__ 均指向桌面 Python313。
+2. python -m pip check：No broken requirements found（退出码 0）。
+   电脑中已无旧的 LocalAppData Python 目录可供误用。
+3. 17 个组件真实运算检查全部 PASS：numpy 逆矩阵/随机数；pandas 读取资料 CSV；
+   SciPy 线性规划、积分、插值、统计、稀疏矩阵、信号；Matplotlib Agg 中文绘图；
+   scikit-learn 的线性回归、决策树、随机森林、SVR、KMeans；statsmodels.api OLS；
+   SymPy 解方程/微积分；NetworkX 最短路；seaborn regplot；openpyxl 读写 xlsx；
+   xlrd；PuLP CBC 线性规划；cvxpy（默认 OSQP、CLARABEL，另有 SCS/HIGHS 可用）；
+   PyQt5 QtCore/QtGui/QtWidgets/QtPrintSupport 导入；JupyterLab/ipykernel/
+   ipywidgets 导入。cvxpy 导入无警告。
+4. 实际执行桌面“一键自检与示例.bat”：退出码 0，三个示例全部成功，中文正常。
+   - 环境自检：SciPy 与 PuLP 线性规划最优值均为 36.00；生成 demo.png。
+   - 基础回归：F = 2.0048*x + 0.0733；R²=0.999704，RMSE=0.0990 N；
+     x=6.5 mm 时预测 F≈13.10 N；生成 linear_regression_result.png。
+   - OLS 补充：R²=0.999704，调整 R²=0.999667；生成残差图与统计摘要。
+     x=6.5 mm 的观测预测区间为 [12.835609, 13.374088] N。
+5. Notebook 已由桌面环境的 Jupyter 内核重新执行三个代码单元，执行数 3/3、
+   错误 0；输出 Python 3.13.9、numpy 2.5.5、pandas 2.3.3、matplotlib 3.11.2、
+   scipy 1.18.1、scikit-learn 1.9.1、PuLP 3.3.2，并显示内嵌图。
+6. JupyterLab 4.7.0 从桌面 Python 启动：/api/status HTTP 200、/lab HTTP 200、
+   /api/kernelspecs HTTP 200；服务根目录为桌面数学建模2027，内核 argv[0] 为
+   桌面 Python313\python.exe。测试后仅关闭本次测试进程。
+7. IDLE 启动器实测启动桌面 Python313\pythonw.exe，窗口标题“*IDLE Shell 3.13.9*”
+   且 responding=True；测试后已关闭。测试结束没有残留 Python 进程。
+8. 模拟新终端按注册表 PATH：python 指向桌面 Python313\python.exe，pip 指向
+   桌面 Python313\Scripts\pip.exe；两者退出码 0，prefix 与 site-packages 均在桌面。
+   Jupyter 内核登记位于 Python313\share\jupyter\kernels\mathmodeling313，
+   display_name 为“Python 3.13.9 (数学建模)”。
+
+五、兼容调整原因
+--------------
+本机 Windows 智能应用控制启用。原固定版本 scikit-learn 1.10.0 与 statsmodels 0.15.0
+的原生模块被系统策略阻止；statsmodels 0.14.5 又与 pandas 3.1.2 的 deprecate_kwarg
+接口不兼容。最终组合 pandas 2.3.3 + scikit-learn 1.9.1 + statsmodels 0.14.5
+全部运算通过。其余清单版本一致。清单 15 项全部可用，另补 cvxpy、PyQt5 等可选组件。
+
+六、原始资料修正
+--------------
+F 盘原 code\linear_regression_basic.py 的全角右括号已导致语法错误；桌面副本修正为
+半角右括号并重新生成正确结果。旧电脑的启动路径均未沿用；F 盘原件未改动。
+
+七、VS Code 代码编辑器的桌面实装验证
+-----------------------------------
+1. 下载源为 Microsoft 官方更新服务提供的稳定版 win32-x64 便携归档：
+   VSCode-win32-x64-1.151.1.zip，提交 5333c1dd678257d8b3d71cbd683e0923ad2d3d0d。
+   下载大小 364487471 字节，实算 SHA-256：
+   4E6AB3D7468EA9C0AEB743C81A38AF44031605BE9E410F62D6F830ED5E46D75A
+   与 Microsoft 更新元数据的 sha256hash 完全一致。
+   解压到桌面的 VSCode 后，Code.exe 文件版本 1.151.1，Authenticode 签名 Valid，
+   签名者 CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington。
+2. 实际安装位置：C:\Users\shengziwen\Desktop\数学建模2027\VSCode\Code.exe；
+   便携数据目录 VSCode\data\extensions 与 VSCode\data\user-data 均在此桌面目录内。
+   核查 %APPDATA%\Code、%LOCALAPPDATA%\Programs\Microsoft VS Code、
+   %USERPROFILE%\.vscode\extensions 均不存在。VS Code 目录约 1234 MB。
+3. 在桌面便携环境中安装并核对 10 个扩展：
+   ms-python.python 2026.14.0；ms-python.vscode-pylance 2026.4.1；
+   ms-toolsai.jupyter 2025.9.1；MS-CEINTL.vscode-language-pack-zh-hans 1.148.2026121910；
+   ms-python.debugpy 2026.6.0；ms-python.vscode-python-envs 1.46.0；
+   ms-toolsai.jupyter-keymap 1.1.2；ms-toolsai.jupyter-renderers 1.3.0；
+   ms-toolsai.vscode-jupyter-cell-tags 0.1.9；ms-toolsai.vscode-jupyter-slideshow 0.1.6。
+4. 实际通过桌面“启动VS Code.bat”启动：窗口“数学建模2027 - Visual Studio Code”
+   responding=True，主进程和扩展主机均从桌面 VSCode 目录运行。
+   便携日志记录 Active interpreter [global] 为桌面的 Python313\python.exe；
+   ms-python.python、ms-python.vscode-pylance 已激活，Pylance 2026.4.1 语言服务器
+   启动并对项目约 290 个文件完成索引。ms-python.debugpy 也随 Python 语言激活。
+5. 在运行中的桌面 VS Code 打开 notebooks\demo.ipynb 后，窗口标题更新为
+   “demo.ipynb - 数学建模2027 - Visual Studio Code”；扩展主机日志确认
+   ms-toolsai.jupyter、jupyter-cell-tags、jupyter-slideshow、jupyter-renderers
+   均已激活，Jupyter 日志显示版本 2025.9.1 及 Python/Pylance 扩展版本。
+6. 工作区与全局 settings.json 均为合法 JSON，python.defaultInterpreterPath 指向
+   已存在的桌面 Python313\python.exe；集成终端 PATH 把桌面 Python313 及其 Scripts
+   放在最前。工作区排除项让 Pylance 仅索引项目文件，不扫描运行库的内部文件。
+   VS Code 内置 GitHub 账号登录本次未单独完成；GitHub Desktop 的登录状态见下节。
+   验证结束后测试用 VS Code 进程已全部关闭。
+
+八、Git、GitHub CLI 与 GitHub Desktop 的桌面实装和连接状态
+----------------------------------------------------------
+1. Git for Windows 2.56.1.2 PortableGit 64 位已装入桌面\数学建模2027\Git；
+   git --version 返回 git version 2.56.1.windows.2。git.exe Authenticode 签名
+   Valid，签名者 CN=Johannes Schindelin；官方便携包 SHA-256：
+   61C3B2828A05E801C8B0F70ABFD6DF3D8AF8C25DFD117D96AADB28F6F326F391。
+2. GitHub CLI 2.108.0 已装入桌面\GitHubCLI\bin\gh.exe；gh --version 正常，
+   签名 Valid，签发者 GitHub, Inc.；官方 ZIP SHA-256 与官方 checksums.txt 一致：
+   fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7。
+   GH_CONFIG_DIR 指向桌面\GitHubCLI\config。gh auth status 显示尚未登录命令行。
+3. GitHub Desktop 4.0.1 Windows x64 已从官方 release-4.0.1 的完整 NuGet 包提取
+   安装到桌面\GitHubDesktop\app-4.0.1，共约 690MB、1049 个文件。包 SHA-256：
+   358b7fd6fbb3733996b0bddf96e54b42e4bacc9d21d9de31dd8afa1851d660b3
+   与 GitHub.Desktop-4.0.1-checksums.txt 一致。GitHubDesktop.exe 版本 4.0.1，
+   Authenticode Valid，签发者 GitHub, Inc.。桌面新增 GitHub Desktop.lnk。
+   官方 GitHub.Desktop-x64.zip 经解包发现是 macOS .app，未安装。
+4. 实际启动：GitHubDesktop.exe 桌面进程响应正常，窗口“GitHub Desktop”。
+   用户已在官方 OAuth 页面自行登录；2026-12-26.desktop.production.log 记录
+   "signed in as szw2008 (szw2008)"、OAuth account resolved，并记录 tutorial:push
+   成功。GitHub Desktop 随后自动加入教程库到 Documents\GitHub\desktop-tutorial。
+   此教程库及 push 由 GitHub Desktop 的入门流程创建，不是本次数学建模项目。
+5. 桌面工具 PATH、VS Code 全局/工作区 git.path、集成终端 PATH 均指向桌面的新工具，
+   配置 JSON 校验合法。已创建 .gitignore，忽略 /Python313/、/VSCode/、/Git/、
+   /GitHubCLI/、/GitHubDesktop/ 等大型软件目录。项目内 .git 不存在，未暂存、
+   未提交、未创建远程仓库，也未上传本项目任何资料。自动执行 git init 的尝试被
+   当前执行会话以 Permission denied 拒绝，未产生半成品仓库；后续应由已登录的
+   GitHub Desktop 图形客户端添加本文件夹并按需初始化。
+6. GitHub Desktop 日志的首启自动更新提示缺少 Squirrel 系统级更新依赖；提取版
+   核心界面、OAuth 登录、仓库操作已由客户端日志证明可用，升级需手动替换新版包。
