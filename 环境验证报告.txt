@@ -148,7 +148,9 @@ F 盘原 code\linear_regression_basic.py 的全角右括号已导致语法错误
 2. GitHub CLI 2.108.0 已装入桌面\GitHubCLI\bin\gh.exe；gh --version 正常，
    签名 Valid，签发者 GitHub, Inc.；官方 ZIP SHA-256 与官方 checksums.txt 一致：
    fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7。
-   GH_CONFIG_DIR 指向桌面\GitHubCLI\config。gh auth status 显示尚未登录命令行。
+   GH_CONFIG_DIR 指向桌面\GitHubCLI\config。用户已通过 GitHub 官方设备授权页面批准；
+   gh auth status 返回已登录 github.com 账号 szw2008（keyring），scopes 包含 repo，
+   授权令牌为可自动刷新的过期令牌，不写入本报告或仓库。
 3. GitHub Desktop 4.0.1 Windows x64 已从官方 release-4.0.1 的完整 NuGet 包提取
    安装到桌面\GitHubDesktop\app-4.0.1，共约 690MB、1049 个文件。包 SHA-256：
    358b7fd6fbb3733996b0bddf96e54b42e4bacc9d21d9de31dd8afa1851d660b3
@@ -159,12 +161,36 @@ F 盘原 code\linear_regression_basic.py 的全角右括号已导致语法错误
    用户已在官方 OAuth 页面自行登录；2026-12-26.desktop.production.log 记录
    "signed in as szw2008 (szw2008)"、OAuth account resolved，并记录 tutorial:push
    成功。GitHub Desktop 随后自动加入教程库到 Documents\GitHub\desktop-tutorial。
-   此教程库及 push 由 GitHub Desktop 的入门流程创建，不是本次数学建模项目。
+   此教程库及 push 由 GitHub Desktop 的入门流程创建，是私有教程库，不是本项目。
 5. 桌面工具 PATH、VS Code 全局/工作区 git.path、集成终端 PATH 均指向桌面的新工具，
    配置 JSON 校验合法。已创建 .gitignore，忽略 /Python313/、/VSCode/、/Git/、
-   /GitHubCLI/、/GitHubDesktop/ 等大型软件目录。项目内 .git 不存在，未暂存、
-   未提交、未创建远程仓库，也未上传本项目任何资料。自动执行 git init 的尝试被
-   当前执行会话以 Permission denied 拒绝，未产生半成品仓库；后续应由已登录的
-   GitHub Desktop 图形客户端添加本文件夹并按需初始化。
+   /GitHubCLI/、/GitHubDesktop/ 等大型软件目录。
 6. GitHub Desktop 日志的首启自动更新提示缺少 Squirrel 系统级更新依赖；提取版
    核心界面、OAuth 登录、仓库操作已由客户端日志证明可用，升级需手动替换新版包。
+7. 界面语言核查：GitHub Desktop 4.0.1 的打包 renderer/main 中未提供应用界面的
+   中文语言资源或语言切换设置；app.getLocale 只用于拼写检查器，locales\zh-CN.pak
+   是 Chromium 内置资源，不会把 GitHub Desktop 菜单翻译为中文。经用户确认保留
+   官方英文界面，不安装来源不明的第三方补丁，也不改动官方程序签名文件。
+
+九、数学建模资料上传到公开 GitHub 仓库的核验
+--------------------------------------------
+1. 用户确认：仓库名 MathModeling2027，公开范围 PUBLIC，所有数学建模资料上传；
+   软件运行库不上传，界面保留官方英文版。
+2. 已在 szw2008 账号下创建真实公开仓库：
+   https://github.com/szw2008/MathModeling2027
+   GitHub API 核验：visibility=PUBLIC、isFork=false、owner.login=szw2008、
+   defaultBranch=main、isEmpty=false。项目由干净的暂存工作树初始化 main，
+   配置仓库级 gh 凭据助手，提交作者 szw2008 <373729851+szw2008@users.noreply.github.com>。
+3. 初始提交哈希：12afd42729d95d3338e935e0b1317badf572d9a0
+   subject：初始提交：导入数学建模2027全部学习资料，27 个资料文件、1084 行新增。
+   包含三套 Word/PDF 文档、README、使用说明、验证报告、3 个 Python 源码、
+   1 个 CSV 数据、1 个已执行 Notebook、3 张结果图、回归摘要、两份 requirements
+   及本机启动批处理等。Python313、VSCode、Git、GitHubCLI、GitHubDesktop
+   等软件目录没有任何文件被提交。文档中补充本次上传状态后的修订另行提交并推送。
+4. git push -u origin main 成功创建远端 main；首次推送后远端树含 27 个 blob 和
+   3 个目录；匿名访问 raw.githubusercontent.com 上 README.md 返回 HTTP 200，
+   证明公开可读。最终 HEAD 与远端 refs/heads/main 及 GitHub API 树将在推送后
+   再次核对。
+5. 本地桌面数学建模2027目录保留与远端一致的 Git 元数据（origin 指向上述公开
+   仓库、main 跟踪 origin/main），运行库仍在本地且被 .gitignore 忽略。
+   不会把 Windows 专用解释器、编辑器或令牌上传到公开仓库。
